@@ -1,0 +1,357 @@
+:root {
+    --deep-space: #050b14;
+    --navy-blue: #0b1a30;
+    --neon-blue: #00f0ff;
+    --neon-violet: #8a2be2;
+    --neon-cyan: #00ffff;
+    --soft-pink: #ff66cc;
+    --glass-bg: rgba(11, 26, 48, 0.4);
+    --glass-border: rgba(0, 240, 255, 0.2);
+    --glow-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+    
+    --font-main: 'Rajdhani', sans-serif;
+    --font-accent: 'Orbitron', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--deep-space);
+    color: #fff;
+    font-family: var(--font-main);
+}
+
+/* === Background & Atmosphere === */
+#space {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: radial-gradient(circle at center, var(--navy-blue) 0%, var(--deep-space) 100%);
+    overflow: hidden;
+}
+
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><circle cx="40" cy="50" r="1" fill="white"/><circle cx="150" cy="180" r="1.5" fill="white" opacity="0.8"/><circle cx="300" cy="60" r="1" fill="%2300f0ff"/><circle cx="50" cy="350" r="1" fill="white"/><circle cx="280" cy="280" r="1.5" fill="%238a2be2"/></svg>') repeat;
+    opacity: 0.6;
+}
+
+.layer1 { animation: starDrift 100s linear infinite; opacity: 0.4; transform: scale(0.5); }
+.layer2 { animation: starDrift 70s linear infinite reverse; opacity: 0.6; transform: scale(1); }
+.layer3 { animation: starDrift 50s linear infinite; opacity: 0.8; transform: scale(1.5); }
+
+@keyframes starDrift {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+.nebula {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 70%, rgba(138, 43, 226, 0.15), transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(0, 240, 255, 0.1), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 102, 204, 0.05), transparent 60%);
+    animation: pulseNebula 15s ease-in-out infinite alternate;
+    mix-blend-mode: screen;
+}
+
+@keyframes pulseNebula {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* === Main UI Application === */
+.app-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2rem;
+    pointer-events: none; /* Let clicks pass to controls */
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    pointer-events: auto;
+}
+
+/* Top Panel */
+.top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin-bottom: auto;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--neon-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-blue);
+    animation: blinkOnline 2s infinite alternate;
+}
+
+@keyframes blinkOnline {
+    from { opacity: 0.5; box-shadow: 0 0 5px var(--neon-blue); }
+    to { opacity: 1; box-shadow: 0 0 15px var(--neon-blue); }
+}
+
+.app-title {
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+}
+
+.time-display {
+    font-family: var(--font-accent);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--neon-blue);
+}
+
+/* Center Core Area */
+.core-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    position: relative;
+}
+
+.floating-data {
+    width: 250px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transform: translateY(0);
+    animation: floatPanel 4s ease-in-out infinite alternate;
+}
+
+.left-data {
+    animation-delay: 0s;
+}
+
+.right-data {
+    animation-delay: -2s;
+}
+
+@keyframes floatPanel {
+    0% { transform: translateY(-10px); }
+    100% { transform: translateY(10px); }
+}
+
+.data-row {
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 5px;
+}
+
+.neon-cyan { color: var(--neon-cyan); text-shadow: 0 0 8px var(--neon-cyan); }
+.neon-violet { color: var(--neon-violet); text-shadow: 0 0 8px var(--neon-violet); }
+.neon-blue { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-blue); }
+
+.transcript {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #e0e0e0;
+}
+
+.ai-msg {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    margin-bottom: 10px;
+}
+.user-msg {
+    color: #fff;
+    margin-bottom: 10px;
+    border-left: 2px solid var(--neon-violet);
+    padding-left: 10px;
+}
+
+/* Base Orb Container */
+.orb-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Voice Orb Core */
+.voice-orb {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--neon-cyan), var(--neon-blue) 40%, #000 90%);
+    box-shadow: 0 0 30px var(--neon-blue), inset 0 0 20px #fff;
+    position: relative;
+    z-index: 5;
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.orb-core {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.8);
+}
+
+/* Orb States */
+
+/* 1. Idle State */
+.orb-container[data-state="idle"] .voice-orb {
+    animation: breatheIdle 4s ease-in-out infinite alternate;
+}
+
+@keyframes breatheIdle {
+    0% { transform: scale(0.95); box-shadow: 0 0 20px var(--neon-blue), inset 0 0 10px #fff; }
+    100% { transform: scale(1.05); box-shadow: 0 0 40px var(--neon-cyan), inset 0 0 30px #fff; }
+}
+
+/* 2. Listening State */
+.orb-container[data-state="listening"] .voice-orb {
+    animation: listenPulse 1.5s ease-out infinite;
+    background: radial-gradient(circle at 30% 30%, var(--neon-violet), var(--neon-blue) 40%, #000 90%);
+    box-shadow: 0 0 60px var(--neon-violet), inset 0 0 30px #fff;
+}
+
+@keyframes listenPulse {
+    0% { transform: scale(1); box-shadow: 0 0 20px var(--neon-violet); }
+    50% { transform: scale(1.1); box-shadow: 0 0 80px var(--soft-pink); }
+    100% { transform: scale(1); box-shadow: 0 0 20px var(--neon-violet); }
+}
+
+/* 3. Thinking State (Orbiting Rings) */
+.ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top: 2px solid var(--neon-cyan);
+    border-bottom: 2px solid var(--neon-violet);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.ring1 { width: 200px; height: 200px; animation: spin 2s linear infinite; }
+.ring2 { width: 240px; height: 240px; animation: spinReverse 3s linear infinite; }
+.ring3 { width: 280px; height: 280px; border-left: 2px solid var(--neon-blue); border-right: 2px solid var(--soft-pink); border-top: 2px solid transparent; border-bottom: 2px solid transparent; animation: spin 4s linear infinite; }
+
+.orb-container[data-state="thinking"] .ring {
+    opacity: 1;
+}
+
+.orb-container[data-state="thinking"] .voice-orb {
+    background: radial-gradient(circle at 30% 30%, var(--soft-pink), var(--neon-violet) 40%, #000 90%);
+    animation: breatheIdle 2s ease-in-out infinite alternate;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+
+/* 4. Speaking State */
+.orb-container[data-state="speaking"] .voice-orb {
+    animation: speakPulse 0.1s ease-in-out infinite alternate;
+    background: radial-gradient(circle at 30% 30%, var(--neon-blue), var(--neon-cyan) 40%, #000 90%);
+}
+
+@keyframes speakPulse {
+    0% { transform: scale(1); box-shadow: 0 0 30px var(--neon-blue); }
+    100% { transform: scale(1.1); box-shadow: 0 0 60px var(--neon-cyan); }
+}
+
+/* Bottom Panel & Controls */
+.bottom-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+    gap: 15px;
+    margin-top: auto;
+}
+
+.waveform-container {
+    width: 400px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas#visualizer {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+.neon-btn {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-cyan);
+    padding: 10px 20px;
+    font-family: var(--font-accent);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(0, 240, 255, 0.2);
+    text-transform: uppercase;
+}
+
+.neon-btn:hover {
+    background: rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 15px var(--neon-blue), inset 0 0 10px var(--neon-cyan);
+    text-shadow: 0 0 8px var(--neon-cyan);
+    transform: translateY(-2px);
+}
+
+.neon-btn:active {
+    transform: translateY(0);
+}
